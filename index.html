@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أتيليه شياكة | Shiyaka Atelier — بدل رجالي وأطفالي ومستلزمات كلاسيك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111115;
+      --surface-2: #18181f;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --silver: #cbd5e1;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(212, 175, 55, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(203, 213, 225, 0.06), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      width: min(1220px, 92vw);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 9, 11, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: rgba(212, 175, 55, 0.45); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158, #b88b1e);
+      color: #09090b;
+      border: none;
+    }
+
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .cart-count {
+      background: var(--gold);
+      color: #09090b;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 36px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.18;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #f3d778, #c79825);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 58ch; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat strong { display: block; font-size: 1.25rem; color: var(--gold); }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+
+    .hero-visual {
+      background: var(--surface);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-visual svg { width: 100%; height: auto; display: block; cursor: zoom-in; }
+
+    .hero-caption {
+      position: absolute;
+      inset-inline: 14px;
+      bottom: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(9, 9, 11, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 { font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Filters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chip {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .chip.active, .chip:hover {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .search-box {
+      min-width: 240px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.22s ease;
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.35); }
+
+    .card-art {
+      background: #0d0d11;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .card-art svg { width: 100%; height: 220px; display: block; }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(9, 9, 11, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold);
+    }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-cat { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .card-title { font-size: 1.08rem; font-weight: 800; }
+    .card-desc { font-size: 0.86rem; color: var(--muted); }
+
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin-top: auto; }
+    .price { font-size: 1.25rem; font-weight: 900; color: var(--gold); }
+    .old-price { font-size: 0.88rem; color: var(--muted); text-decoration: line-through; }
+
+    .size-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+
+    /* Lookbook */
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .look-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .look-card svg { width: 100%; height: 260px; display: block; }
+    .look-meta { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Contact / Address */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(17, 17, 21, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .info-list { display: grid; gap: 12px; margin-top: 14px; }
+    .info-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid var(--border);
+    }
+    .info-item strong { display: block; color: var(--gold); font-size: 0.85rem; }
+
+    .map-card {
+      background: #0d0d11;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    /* Drawer Cart */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(430px, 94vw);
+      height: 100dvh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head, .drawer-foot {
+      padding: 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-foot { border-bottom: none; border-top: 1px solid var(--border); flex-direction: column; gap: 12px; }
+    .drawer-body { padding: 16px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
+
+    .cart-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .qty-row { display: flex; align-items: center; justify-content: space-between; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 90;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-card {
+      width: min(720px, 95vw);
+      background: var(--surface);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .lightbox-bar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lightbox-stage { padding: 18px; background: #0b0b0e; }
+    .lightbox-stage svg { width: 100%; max-height: 68vh; display: block; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .contact-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-title" id="headerName">أتيليه شياكة</div>
+          <div class="brand-sub">Shiyaka Atelier • كلاسيك رجالي وأطفالي</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#catalog">التشكيلة</a>
+        <a href="#lookbook">اللوك بوك</a>
+        <a href="#location">العنوان والتواصل</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-gold" id="openCartBtn" type="button">
+          سلة الطلبات <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div>
+        <div style="margin-bottom: 14px;">
+          <span class="eyebrow">✦ أسعار خرافيه وجودة تفصيل أتيليه</span>
+          <span class="location-pill">📍 شارع السوق بجوار المضيفة</span>
+        </div>
+        <h1>فخامة البدلة الكلاسيك <span>للرجال والأطفال</span> بسعر لا يُنافس</h1>
+        <p>
+          في <strong>أتيليه شياكة</strong> جمعنا لك أحدث قصّات البدل الرجالي وبدل الأطفال للأفراح والمناسبات، مع قمصان، كرافتات، أزرار كم، وأحذية جلدية بمستوى تشطيب راقٍ.
+        </p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-gold">تصفح التشكيلة الآن</a>
+          <a href="#location" class="btn">موقعنا: شارع السوق بجوار المضيفة</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>46 – 58</strong><span>مقاسات رجالي</span></div>
+          <div class="stat"><strong>2 – 14 سنة</strong><span>مقاسات أطفال</span></div>
+          <div class="stat"><strong>+25 قطعة</strong><span>إكسسوارات كلاسيك</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroArtWrap" title="اضغط لتكبير الصورة"></div>
+    </section>
+
+    <section id="catalog" class="container">
+      <div class="section-head">
+        <div>
+          <h2>تشكيلة الأتيليه</h2>
+          <p>اختر القسم والمقاس المناسب وأضف طلبك مباشرة إلى سلة واتساب</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="categoryFilters">
+          <button class="chip active" data-cat="all" type="button">الكل</button>
+          <button class="chip" data-cat="men" type="button">بدل رجالي</button>
+          <button class="chip" data-cat="kids" type="button">بدل أطفال</button>
+          <button class="chip" data-cat="accessories" type="button">مستلزمات كلاسيك</button>
+        </div>
+        <input class="search-box" id="searchInput" type="search" placeholder="ابحث عن بدلة، لون، أو إكسسوار..." />
+      </div>
+
+      <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <section id="lookbook" class="container">
+      <div class="section-head">
+        <div>
+          <h2>اللوك بوك</h2>
+          <p>إطلالات مختارة — اضغط على أي صورة لمعاينتها بالحجم الكامل</p>
+        </div>
+      </div>
+      <div class="lookbook-grid" id="lookbookGrid"></div>
+    </section>
+
+    <section id="location" class="container">
+      <div class="contact-box">
+        <div>
+          <span class="eyebrow">زورنا في الأتيليه</span>
+          <h2 style="font-size: 1.75rem; margin-bottom: 8px;">أتيليه شياكة — Shiyaka Atelier</h2>
+          <p style="color: var(--muted);">احجز مقاسك أو استلم طلبك مباشرة من الفرع، أو اطلب توصيل سريع عبر واتساب.</p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>العنوان</strong>
+              <span id="storeAddressText">شارع السوق بجوار المضيفة</span>
+            </div>
+            <div class="info-item">
+              <strong>مواعيد العمل</strong>
+              <span>يومياً من 11:00 صباحاً حتى 11:30 مساءً</span>
+            </div>
+            <div class="info-item">
+              <strong>الطلب السريع</strong>
+              <span id="storePhoneText">01000000000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div style="font-weight: 800; color: var(--gold); margin-bottom: 6px;">معاينة الموقع</div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;">
+            شارع السوق بجوار المضيفة — علامة مميزة سهلة الوصول للسيارات والمشاة.
+          </p>
+          <a id="whatsappDirectBtn" class="btn btn-gold" style="width: 100%;" target="_blank" rel="noopener">
+            تواصل معنا على واتساب
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> أتيليه شياكة (Shiyaka Atelier) — شارع السوق بجوار المضيفة
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="سلة الطلبات">
+    <div class="drawer-head">
+      <strong>سلة الطلبات</strong>
+      <button class="btn" id="closeCartBtn" type="button">إغلاق</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div style="width: 100%; display: flex; justify-content: space-between; font-weight: 800;">
+        <span>الإجمالي</span>
+        <span id="cartTotal" style="color: var(--gold);">0 ج.م</span>
+      </div>
+      <button class="btn btn-gold" id="checkoutWhatsApp" style="width: 100%;" type="button">
+        إرسال الطلب عبر واتساب
+      </button>
+    </div>
+  </aside>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <div class="lightbox-bar">
+        <strong id="lightboxTitle">معاينة</strong>
+        <button class="btn" id="closeLightbox" type="button">إغلاق</button>
+      </div>
+      <div class="lightbox-stage" id="lightboxStage"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORE_CONFIG = {
+      name: 'أتيليه شياكة',
+      englishName: 'Shiyaka Atelier',
+      address: 'شارع السوق بجوار المضيفة',
+      whatsapp: '201000000000',
+      currency: 'ج.م'
+    };
+
+    const MEN_SIZES = ['مقاس 46', 'مقاس 48', 'مقاس 50', 'مقاس 52', 'مقاس 54', 'مقاس 56', 'مقاس 58'];
+    const KIDS_SIZES = ['2-3 سنوات', '4-5 سنوات', '6-7 سنوات', '8-9 سنوات', '10-11 سنة', '12-14 سنة'];
+    const ACC_SIZES = ['مقاس موحد'];
+
+    function suitSVG({ jacket = '#141418', lapel = '#d4af37', shirt = '#f4f4f6', tie = '#d4af37', label = 'SHIYAKA' }) {
+      return `
+        <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <defs>
+            <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#17171e"/>
+              <stop offset="100%" stop-color="#0a0a0d"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#bgG)"/>
+          <circle cx="200" cy="145" r="105" fill="${lapel}" opacity="0.08"/>
+          <path d="M150 64 Q200 92 250 64 L298 128 L314 300 L86 300 L102 128 Z" fill="${jacket}"/>
+          <polygon points="200,76 168,125 200,255 232,125" fill="${shirt}"/>
+          <polygon points="168,125 198,255 152,188" fill="${lapel}" opacity="0.92"/>
+          <polygon points="232,125 202,255 248,188" fill="${lapel}" opacity="0.92"/>
+          <polygon points="200,115 189,138 200,248 211,138" fill="${tie}"/>
+          <circle cx="218" cy="186" r="4" fill="${lapel}"/>
+          <circle cx="218" cy="218" r="4" fill="${lapel}"/>
+          <rect x="242" y="152" width="32" height="8" rx="3" fill="${shirt}" opacity="0.9"/>
+          <text x="200" y="308" text-anchor="middle" fill="#a1a1aa" font-family="Cairo, sans-serif" font-size="12" letter-spacing="2">${label}</text>
+        </svg>
+      `;
+    }
+
+    function accessorySVG({ title = 'CLASSIC SET', accent = '#d4af37' }) {
+      return `
+        <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}">
+          <rect width="400" height="320" fill="#0f0f14"/>
+          <circle cx="200" cy="160" r="110" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="1.5"/>
+          <polygon points="155,130 200,152 155,174" fill="${accent}"/>
+          <polygon points="245,130 200,152 245,174" fill="${accent}"/>
+          <circle cx="200" cy="152" r="13" fill="#18181f" stroke="${accent}" stroke-width="2.5"/>
+          <rect x="125" y="212" width="150" height="24" rx="12" fill="#1c1c24" stroke="${accent}" stroke-opacity="0.5"/>
+          <circle cx="155" cy="224" r="5" fill="${accent}"/>
+          <circle cx="245" cy="224" r="5" fill="${accent}"/>
+          <text x="200" y="286" text-anchor="middle" fill="#d4d4d8" font-family="Cairo, sans-serif" font-size="13" font-weight="700">${title}</text>
+        </svg>
+      `;
+    }
+
+    const PRODUCTS = [
+      {
+        id: 'm-noir-gold',
+        cat: 'men',
+        catLabel: 'بدل رجالي',
+        badge: 'الأكثر مبيعاً',
+        title: 'بدلة سموكنج أسود بياقة ذهبية',
+        desc: 'قصة سليم فيت فخمة للعرسان والمناسبات مع بطانة ساتان ناعمة.',
+        price: 2450,
+        oldPrice: 3200,
+        sizes: MEN_SIZES,
+        art: suitSVG({ jacket: '#121216', lapel: '#d4af37', shirt: '#f8fafc', tie: '#d4af37', label: 'NOIR GOLD • MEN' })
+      },
+      {
+        id: 'm-midnight-silver',
+        cat: 'men',
+        catLabel: 'بدل رجالي',
+        badge: 'سعر خرافي',
+        title: 'بدلة كحلي ليلي كلاسيك 3 قطع',
+        desc: 'جاكيت + بنطلون + صديري بتفصيل متقن وثبات ممتاز.',
+        price: 2150,
+        oldPrice: 2850,
+        sizes: MEN_SIZES,
+        art: suitSVG({ jacket: '#172554', lapel: '#cbd5e1', shirt: '#ffffff', tie: '#94a3b8', label: 'MIDNIGHT • MEN' })
+      },
+      {
+        id: 'k-prince-black',
+        cat: 'kids',
+        catLabel: 'بدل أطفال',
+        badge: 'عرض الأطفال',
+        title: 'بدلة أمير كلاسيك أسود وذهبي',
+        desc: 'مريحة وخفيفة للأطفال في الأفراح والسبوع مع بيبيون أنيق.',
+        price: 950,
+        oldPrice: 1350,
+        sizes: KIDS_SIZES,
+        art: suitSVG({ jacket: '#18181b', lapel: '#e5c158', shirt: '#ffffff', tie: '#d4af37', label: 'PRINCE • KIDS' })
+      },
+      {
+        id: 'k-ivory-royal',
+        cat: 'kids',
+        catLabel: 'بدل أطفال',
+        badge: 'جديد',
+        title: 'بدلة أوف وايت ملكي للأطفال',
+        desc: 'إطلالة مشرقة للمناسبات النهارية وحفلات التخرج.',
+        price: 1050,
+        oldPrice: 1450,
+        sizes: KIDS_SIZES,
+        art: suitSVG({ jacket: '#d6d3d1', lapel: '#b88b1e', shirt: '#ffffff', tie: '#b88b1e', label: 'ROYAL IVORY • KIDS' })
+      },
+      {
+        id: 'a-classic-pack',
+        cat: 'accessories',
+        catLabel: 'مستلزمات كلاسيك',
+        badge: 'طقم كامل',
+        title: 'بوكس كرافتة + بيبيون + أزرار كم',
+        desc: 'علبة هدايا فاخرة تضم ربطة عنق، بيبيون، ومنديل جيب.',
+        price: 420,
+        oldPrice: 650,
+        sizes: ACC_SIZES,
+        art: accessorySVG({ title: 'CLASSIC GIFT BOX', accent: '#d4af37' })
+      },
+      {
+        id: 'a-belt-set',
+        cat: 'accessories',
+        catLabel: 'مستلزمات كلاسيك',
+        badge: 'توفير',
+        title: 'حزام جلد كلاسيك بإبزيم فضي',
+        desc: 'وجهان للاستخدام (أسود وبني) مناسب للبدل الرسمية.',
+        price: 380,
+        oldPrice: 550,
+        sizes: ACC_SIZES,
+        art: accessorySVG({ title: 'REVERSIBLE BELT', accent: '#cbd5e1' })
+      }
+    ];
+
+    const LOOKBOOK = [
+      { title: 'إطلالة العريس — أسود وذهبي', art: suitSVG({ jacket: '#0e0e12', lapel: '#d4af37', shirt: '#fff', tie: '#d4af37', label: 'GROOM LOOK' }) },
+      { title: 'إطلالة رسمية — كحلي وفضي', art: suitSVG({ jacket: '#1e293b', lapel: '#e2e8f0', shirt: '#fff', tie: '#64748b', label: 'EXECUTIVE LOOK' }) },
+      { title: 'إطلالة الأطفال — أمير شياكة', art: suitSVG({ jacket: '#18181b', lapel: '#f3d778', shirt: '#fff', tie: '#d4af37', label: 'JUNIOR LOOK' }) }
+    ];
+
+    let cart = [];
+    let activeCat = 'all';
+    let searchTerm = '';
+
+    const productsGrid = document.getElementById('productsGrid');
+    const lookbookGrid = document.getElementById('lookbookGrid');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartCountEl = document.getElementById('cartCount');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxStage = document.getElementById('lightboxStage');
+
+    function openLightbox(title, svgMarkup) {
+      lightboxTitle.textContent = title;
+      lightboxStage.innerHTML = svgMarkup;
+      lightbox.classList.add('open');
+    }
+
+    function renderHero() {
+      const wrap = document.getElementById('heroArtWrap');
+      const heroArt = suitSVG({ jacket: '#111116', lapel: '#d4af37', shirt: '#f8fafc', tie: '#d4af37', label: 'SHIYAKA ATELIER' });
+      wrap.innerHTML = `
+        ${heroArt}
+        <div class="hero-caption">
+          <div>
+            <strong style="font-size: 0.95rem;">أتيليه شياكة</strong>
+            <div style="font-size: 0.8rem; color: var(--muted);">شارع السوق بجوار المضيفة</div>
+          </div>
+          <span style="color: var(--gold); font-weight: 800; font-size: 0.85rem;">معاينة ↗</span>
+        </div>
+      `;
+      wrap.addEventListener('click', () => openLightbox('أتيليه شياكة — إطلالة كلاسيك', heroArt));
+    }
+
+    function renderProducts() {
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCat === 'all' || p.cat === activeCat;
+        const matchSearch = !searchTerm ||
+          p.title.toLowerCase().includes(searchTerm) ||
+          p.desc.toLowerCase().includes(searchTerm) ||
+          p.catLabel.toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      productsGrid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div class="card-art" onclick="openLightbox('${p.title.replace(/'/g, "\\'")}', PRODUCTS_MAP['${p.id}'])">
+            <span class="badge">${p.badge}</span>
+            ${p.art}
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${p.catLabel}</div>
+            <h3 class="card-title">${p.title}</h3>
+            <p class="card-desc">${p.desc}</p>
+            <div class="price-row">
+              <span class="price">${p.price.toLocaleString('ar-EG')} ${STORE_CONFIG.currency}</span>
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString('ar-EG')}</span>` : ''}
+            </div>
+            <select class="size-select" id="size-${p.id}">
+              ${p.sizes.map(s => `<option value="${s}">${s}</option>`).join('')}
+            </select>
+            <div class="card-actions">
+              <button class="btn btn-gold" type="button" onclick="addToCart('${p.id}')">أضف للسلة</button>
+              <button class="btn" type="button" onclick="openLightbox('${p.title.replace(/'/g, "\\'")}', PRODUCTS_MAP['${p.id}'])">عرض</button>
+            </div>
+          </div>
+        </article>
+      `).join('') || `<p style="color: var(--muted);">لا توجد منتجات مطابقة لبحثك.</p>`;
+    }
+
+    const PRODUCTS_MAP = Object.fromEntries(PRODUCTS.map(p => [p.id, p.art]));
+
+    function renderLookbook() {
+      lookbookGrid.innerHTML = LOOKBOOK.map((item, idx) => `
+        <div class="look-card" onclick="openLightbox('${item.title.replace(/'/g, "\\'")}', LOOKBOOK[${idx}].art)">
+          ${item.art}
+          <div class="look-meta">
+            <strong style="font-size: 0.92rem;">${item.title}</strong>
+            <span style="color: var(--gold); font-size: 0.82rem;">تكبير</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      const size = document.getElementById(`size-${id}`)?.value || 'مقاس موحد';
+      const existing = cart.find(item => item.id === id && item.size === size);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: product.id, title: product.title, price: product.price, size, qty: 1 });
+      renderCart();
+      openCart();
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      cartCountEl.textContent = totalQty;
+      cartTotalEl.textContent = `${totalPrice.toLocaleString('ar-EG')} ${STORE_CONFIG.currency}`;
+
+      if (!cart.length) {
+        cartItemsEl.innerHTML = `<p style="color: var(--muted); text-align: center; padding: 24px 0;">السلة فارغة حالياً.</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong style="font-size:0.92rem;">${item.title}</strong>
+            <span style="color:var(--gold); font-weight:800;">${(item.price * item.qty).toLocaleString('ar-EG')} ${STORE_CONFIG.currency}</span>
+          </div>
+          <div style="font-size:0.8rem; color:var(--muted);">المقاس: ${item.size}</div>
+          <div class="qty-row">
+            <span style="font-size:0.82rem; color:var(--muted);">سعر القطعة: ${item.price} ${STORE_CONFIG.currency}</span>
+            <div class="qty-controls">
+              <button class="qty-btn" type="button" onclick="changeQty(${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" type="button" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      cartDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    drawerBackdrop.addEventListener('click', closeCart);
+    document.getElementById('closeLightbox').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+    document.querySelectorAll('#categoryFilters .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryFilters .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    document.getElementById('checkoutWhatsApp').addEventListener('click', () => {
+      if (!cart.length) return alert('أضف منتجاً واحداً على الأقل إلى السلة.');
+      const lines = cart.map(i => `• ${i.title} (${i.size}) × ${i.qty} = ${i.price * i.qty} ${STORE_CONFIG.currency}`);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg = [
+        `مرحباً ${STORE_CONFIG.name} (${STORE_CONFIG.englishName})`,
+        `العنوان: ${STORE_CONFIG.address}`,
+        'تفاصيل الطلب:',
+        ...lines,
+        `الإجمالي: ${total.toLocaleString('ar-EG')} ${STORE_CONFIG.currency}`
+      ].join('\n');
+      window.open(`https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('storeAddressText').textContent = STORE_CONFIG.address;
+    document.getElementById('storePhoneText').textContent = STORE_CONFIG.whatsapp;
+    document.getElementById('whatsappDirectBtn').href = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent('مرحباً أتيليه شياكة، أريد الاستفسار عن البدل والعروض.')}`;
+
+    renderHero();
+    renderProducts();
+    renderLookbook();
+    renderCart();
+  </script>
+</body>
+</html>
